@@ -17,7 +17,6 @@
       ],
       "prepare": {
         "strategy": "managed",
-        "version": "manual",
         "versionLands": "via-version-pr",
         "versionPrMerge": "manual",
         "workflow": {
@@ -25,7 +24,7 @@
           "ref": "master"
         }
       },
-      "promote": {
+      "release": {
         "publishWhen": "approved-in-beepboop",
         "workflow": {
           "file": "publish.yml",
@@ -47,7 +46,7 @@
         "aliases": {
           "file": "aliases.yml",
           "ref": "master",
-          "needs": ["promote"],
+          "needs": ["release"],
           "refs": {
             "phase": "aliases",
             "prefix": "v",
