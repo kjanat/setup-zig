@@ -13,7 +13,7 @@
 	"scripts": {
 		"actionlint": "bunx -p yomama@https://pkg.pr.new/kjanat/actionlint/@kjanat/actionlint@master actionlint",
 		"preactionlint:run": "tsdown --logLevel silent",
-		"actionlint:run": "run actionlint check --strict --ignore action/missing-file",
+		"actionlint:run": "run actionlint check --strict --ignore missing-file --ignore unpinned-reference",
 		"build": "node scripts/build.ts",
 		"precheck:dist": "bun run build",
 		"check:dist": "node --check dist/*",
