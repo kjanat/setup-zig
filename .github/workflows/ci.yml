@@ -12,39 +12,35 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: "26"
+        with: { node-version: "26" }
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
       - run: bun install --frozen-lockfile
-      - run: bun run typecheck
-      - run: bun run test
+      - run: bun run --sequential typecheck test check:dist
       - run: bun test
-      - run: bun run check:dist
       - name: Lint action and workflows
         run: bun run actionlint:run
   smoke:
     timeout-minutes: 20
     name: Install on ${{ matrix.os }} (tool cache ${{ matrix.tool-cache }})
+    concurrency:
+      cancel-in-progress: true
+      group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
     strategy:
-      fail-fast: false
+      fail-fast: true
+      max-parallel: 3 # do ubuntu + windows first, if those work, waste macos runner time
       matrix:
         os: [ubuntu-26.04, ubuntu-26.04-arm, windows-latest]
         tool-cache: ["true", "false"]
         zig-version: ["0.15.2"]
         include:
           # Zig 0.15.2 cannot link its build runner on macOS 26.
-          - os: macos-latest
-            tool-cache: "true"
-            zig-version: "0.17.1"
-          - os: macos-latest
-            tool-cache: "false"
-            zig-version: "0.17.1"
+          - { os: macos-latest, tool-cache: "true", zig-version: "0.17.1" }
+          - { os: macos-latest, tool-cache: "false", zig-version: "0.17.1" }
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: "26"
+        with: { node-version: "26" }
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
       - run: bun install --frozen-lockfile
       - run: bun run build
@@ -96,13 +92,11 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
-      matrix:
-        version: ["0.14.0", "0.14.1", latest, master]
+      matrix: { version: ["0.14.0", "0.14.1", latest, master] }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: "26"
+        with: { node-version: "26" }
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2
       - run: bun install --frozen-lockfile
       - run: bun run build
