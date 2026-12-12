@@ -1,6 +1,9 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": ["config:recommended", "github>kjanat/kjanat//configs/renovate-action-node"],
+  "extends": [
+    "github>kjanat/kjanat//configs/renovate/nice",
+    "github>kjanat/kjanat//configs/renovate-action-node"
+  ],
   "forkProcessing": "enabled",
   "automerge": true,
   "labels": ["dependencies"],
