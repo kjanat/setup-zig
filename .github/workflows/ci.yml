@@ -2,6 +2,9 @@ name: CI
 on:
   push:
   pull_request:
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 permissions:
   contents: read
 jobs:
@@ -22,9 +25,6 @@ jobs:
   smoke:
     timeout-minutes: 20
     name: Install on ${{ matrix.os }} (tool cache ${{ matrix.tool-cache }})
-    concurrency:
-      cancel-in-progress: true
-      group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
     strategy:
       fail-fast: true
       max-parallel: 3 # do ubuntu + windows first, if those work, waste macos runner time
