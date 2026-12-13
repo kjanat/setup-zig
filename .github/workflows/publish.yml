@@ -119,8 +119,8 @@ jobs:
           GH_TOKEN: ${{ steps.token.outputs.token }}
           SOURCE_SHA: ${{ fromJSON(steps.release.outputs.context).sourceSha }}
           RELEASE_VERSION: ${{ fromJSON(steps.release.outputs.context).version }}
+        shell: node {0}
         run: |
-          node --input-type=module <<'NODE'
           import { execFileSync } from 'node:child_process';
           import { writeFileSync } from 'node:fs';
           import { join } from 'node:path';
@@ -156,7 +156,6 @@ jobs:
           const notes = `## Changes\n\n${changes.join('\n') || `- Release v${version}.`}\n\n**Full Changelog**: ${changelog}\n`;
           writeFileSync(join(temp, 'release-notes.md'), notes);
           console.log(notes);
-          NODE
       - name: Publish the immutable patch Release
         env:
           GH_TOKEN: ${{ steps.token.outputs.token }}
