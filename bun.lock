@@ -15,7 +15,7 @@
         "@tabnas/zon": "^0.5.19",
         "@types/bun": "^1.4.4",
         "@types/node": "^26.6.6",
-        "rollup-plugin-license": "3.7.2",
+        "rollup-plugin-license": "3.8.0",
         "runner-run": "^0.28.0",
         "tsdown": "^0.23.7",
         "tsrs": "7.1.0",
@@ -387,7 +387,7 @@
 
     "rollup": ["rollup@4.71.0", "", { "dependencies": { "@types/estree": "^1.0.11" }, "optionalDependencies": { "@rollup/rollup-android-arm-eabi": "4.71.0", "@rollup/rollup-android-arm64": "4.71.0", "@rollup/rollup-android-x64": "4.71.0", "@rollup/rollup-darwin-arm64": "4.71.0", "@rollup/rollup-darwin-x64": "4.71.0", "@rollup/rollup-freebsd-arm64": "4.71.0", "@rollup/rollup-freebsd-x64": "4.71.0", "@rollup/rollup-linux-arm-gnueabihf": "4.71.0", "@rollup/rollup-linux-arm-musleabihf": "4.71.0", "@rollup/rollup-linux-arm64-gnu": "4.71.0", "@rollup/rollup-linux-arm64-musl": "4.71.0", "@rollup/rollup-linux-loong64-gnu": "4.71.0", "@rollup/rollup-linux-loong64-musl": "4.71.0", "@rollup/rollup-linux-ppc64-gnu": "4.71.0", "@rollup/rollup-linux-ppc64-musl": "4.71.0", "@rollup/rollup-linux-riscv64-gnu": "4.71.0", "@rollup/rollup-linux-riscv64-musl": "4.71.0", "@rollup/rollup-linux-s390x-gnu": "4.71.0", "@rollup/rollup-linux-x64-gnu": "4.71.0", "@rollup/rollup-linux-x64-musl": "4.71.0", "@rollup/rollup-openbsd-x64": "4.71.0", "@rollup/rollup-openharmony-arm64": "4.71.0", "@rollup/rollup-win32-arm64-msvc": "4.71.0", "@rollup/rollup-win32-ia32-msvc": "4.71.0", "@rollup/rollup-win32-x64-gnu": "4.71.0", "@rollup/rollup-win32-x64-msvc": "4.71.0", "fsevents": "~2.3.2" }, "bin": { "rollup": "dist/bin/rollup" } }, "sha512-cQt7DdTdN2RZQ7zaGNMh9mJDAo2pP4KoX+WCp7Ud9Cr2I95VQf/WRHBcykiSh2q4lRri8Botoc1hZ1o6hJ17nQ=="],
 
-    "rollup-plugin-license": ["rollup-plugin-license@3.7.2", "", { "dependencies": { "commenting": "^1.1.0", "fdir": "^6.4.3", "lodash": "^4.17.21", "magic-string": "^0.30.0", "moment": "^2.30.1", "package-name-regex": "^2.0.6", "spdx-expression-validate": "^2.0.0", "spdx-satisfies": "^5.0.1" }, "peerDependencies": { "rollup": "^1.0.0 || ^2.0.0 || ^3.0.0 || ^4.0.0" } }, "sha512-xsEifZTR9xIFzgXqhNEoWmdM8mwLyEynXr50krGTCv/OhBAXS8+YFDWpD7pdT3Q1DZdt9T9yu7sACEfYiRdq8A=="],
+    "rollup-plugin-license": ["rollup-plugin-license@3.8.0", "", { "dependencies": { "commenting": "^1.1.0", "fdir": "^6.4.3", "lodash": "^4.17.21", "magic-string": "^0.30.0", "moment": "^2.30.1", "package-name-regex": "^2.0.6", "spdx-expression-validate": "^2.0.0", "spdx-satisfies": "^5.0.1" }, "peerDependencies": { "rollup": "^1.0.0 || ^2.0.0 || ^3.0.0 || ^4.0.0 || ^5.0.0" } }, "sha512-k5FZX9NyCpYKBHE2KaLUl2dfffZVEa57H/2mAObki7B1R27zmMod2mfnQoBsI5/FAoHWQbbRdPmI7ea41WNrYQ=="],
 
     "runner-run": ["runner-run@0.28.0", "", { "dependencies": { "ansispeck": "^0.4.1" }, "optionalDependencies": { "@runner-run/android-arm64": "0.28.0", "@runner-run/darwin-arm64": "0.28.0", "@runner-run/darwin-x64": "0.28.0", "@runner-run/freebsd-arm64": "0.28.0", "@runner-run/freebsd-x64": "0.28.0", "@runner-run/linux-arm64-gnu": "0.28.0", "@runner-run/linux-arm64-musl": "0.28.0", "@runner-run/linux-armv7-gnueabihf": "0.28.0", "@runner-run/linux-x64-gnu": "0.28.0", "@runner-run/linux-x64-musl": "0.28.0", "@runner-run/netbsd-x64": "0.28.0", "@runner-run/win32-arm64-msvc": "0.28.0", "@runner-run/win32-ia32-msvc": "0.28.0", "@runner-run/win32-x64-msvc": "0.28.0" }, "bin": { "run": "bin/run.cjs", "runner": "bin/runner.cjs", "runner-run": "bin/runner.cjs" } }, "sha512-MdnKfl4Ro1JNImD+okpvokUjR9JOMe7f/RgWHdDu50BZFNWIoIHQJdPyI5RKS7k8aPzIg7Ws7iLvdaUXz3HXew=="],
 
